@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Your Cart</title>
+
+<style>
+
+body{
+font-family:Poppins;
+margin:0;
+background:#f6f4f2;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:#3e2723;
+color:white;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:18px;
+}
+
+/* CART BOX */
+
+.cart-container{
+max-width:900px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+.cart-container h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+/* ITEM */
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+border-bottom:1px solid #ddd;
+}
+
+.item-name{
+font-size:18px;
+}
+
+.price{
+font-weight:bold;
+}
+
+.remove{
+color:red;
+cursor:pointer;
+font-size:18px;
+}
+
+/* TOTAL */
+
+.total{
+text-align:right;
+font-size:22px;
+margin-top:20px;
+font-weight:bold;
+}
+
+/* BUTTON */
+
+.checkout{
+display:block;
+width:100%;
+margin-top:20px;
+padding:14px;
+border:none;
+background:#6f4e37;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.checkout:hover{
+background:#4e342e;
+}
+
+.qty-btn{
+padding:4px 10px;
+margin:0 5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">☕ Shin Coffee</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+</nav>
+
+</header>
+
+
+<div class="cart-container">
+
+<h1>Your Cart</h1>
+
+<div id="cartItems"></div>
+
+<div class="total" id="total"></div>
+
+<button class="checkout" onclick="checkout()">Checkout</button>
+
+</div>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+let cartBox = document.getElementById("cartItems")
+
+function renderCart(){
+
+cartBox.innerHTML=""
+
+let total = 0
+
+cart.forEach((item,index)=>{
+
+if(!item.qty){
+item.qty = 1
+}
+
+let itemTotal = item.price * item.qty
+
+cartBox.innerHTML +=
+`
+<div class="item">
+
+<div class="item-name">${item.name}</div>
+
+<div>
+
+<button class="qty-btn" onclick="decrease(${index})">-</button>
+
+${item.qty}
+
+<button class="qty-btn" onclick="increase(${index})">+</button>
+
+</div>
+
+<div class="price">${itemTotal} บาท</div>
+
+<div class="remove" onclick="removeItem(${index})">❌</div>
+
+</div>
+`
+
+total += itemTotal
+
+})
+
+document.getElementById("total").innerText =
+"Total : "+total+" บาท"
+
+localStorage.setItem("cart",JSON.stringify(cart))
+
+}
+
+function increase(index){
+
+cart[index].qty++
+
+renderCart()
+
+}
+
+function decrease(index){
+
+if(cart[index].qty > 1){
+cart[index].qty--
+}
+
+renderCart()
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1)
+
+renderCart()
+
+}
+
+function checkout(){
+
+localStorage.setItem("order", JSON.stringify(cart))
+
+window.location.href="checkout.html"
+
+}
+
+renderCart()
+
+</script>
+
+
+</body>
+</html>

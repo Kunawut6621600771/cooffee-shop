@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment</title>
+
+<style>
+
+body{
+font-family:Poppins;
+background:#f6f4f2;
+margin:0;
+}
+
+.navbar{
+background:#3e2723;
+color:white;
+padding:18px 60px;
+font-size:24px;
+}
+
+.invoice-box{
+max-width:700px;
+margin:60px auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+.invoice-box h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding-bottom:8px;
+border-bottom:1px solid #eee;
+}
+
+.total{
+text-align:right;
+font-size:22px;
+margin-top:20px;
+font-weight:bold;
+}
+
+.qr{
+text-align:center;
+margin-top:30px;
+}
+
+.qr img{
+width:220px;
+}
+
+.pay-text{
+text-align:center;
+margin-top:10px;
+color:#666;
+}
+
+.finish{
+margin-top:30px;
+width:100%;
+padding:14px;
+background:#6f4e37;
+border:none;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.finish:hover{
+background:#4e342e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+☕ Shin Coffee
+</div>
+
+<div class="invoice-box">
+
+<h1>Payment Invoice</h1>
+
+<div id="orderList"></div>
+
+<div class="total" id="total"></div>
+
+<div class="qr">
+
+<h2>Scan to Pay</h2>
+
+<img src="images/qrcode.png">
+
+<div class="pay-text">
+PromptPay / QR Payment
+</div>
+
+</div>
+
+<button class="finish" onclick="finishOrder()">
+Finish Order
+</button>
+
+</div>
+
+<script>
+
+let order = JSON.parse(localStorage.getItem("order")) || []
+
+let list = document.getElementById("orderList")
+
+let total = 0
+
+order.forEach(item=>{
+
+let price = item.price * item.qty
+
+list.innerHTML += `
+<div class="item">
+
+<div>${item.name} x ${item.qty}</div>
+
+<div>${price} บาท</div>
+
+</div>
+`
+
+total += price
+
+})
+
+document.getElementById("total").innerText =
+"Total : "+total+" บาท"
+
+function finishOrder(){
+
+alert("ชำระเงินสำเร็จ ☕")
+
+localStorage.removeItem("cart")
+
+localStorage.removeItem("order")
+
+window.location.href="index.html"
+
+}
+
+</script>
+
+</body>
+</html>
